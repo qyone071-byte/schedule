@@ -2,92 +2,89 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Расписание</title>
 <style>
-body{font-family:Arial,sans-serif;background:#1e1e2f;color:#fff;padding:15px;border-radius:15px;width:320px;}
-h2{text-align:center;color:#4da6ff;margin-top:0;}
-.status{background:#2a2a40;padding:10px;border-radius:10px;margin-bottom:15px;text-align:center;}
-.status.active{border:2px solid #4da6ff;}
-.status.break{border:2px solid #ffcc00;}
-.lesson-list{list-style:none;padding:0;}
-.lesson-item{display:flex;justify-content:space-between;padding:8px 5px;border-bottom:1px solid #333;}
-.lesson-item.current{background:#2e4a6b;font-weight:bold;border-radius:5px;}
-.time{color:#aaa;font-size:.9em;}
-.room{font-size:.85em;color:#ffcc00;}
-</style>
-</head>
-<body>
-<h2>Расписание</h2>
-<div id="statusBox" class="status">Загрузка...</div>
-<ul id="scheduleList" class="lesson-list"></ul>
-<script>
-const timetable={
-1:[
-{num:1,name:"Англ(1)/Инф(2)",room:"81/66",start:"08:50",end:"09:30"},
-{num:2,name:"Англ(2)/Инф(1)",room:"86/66",start:"09:40",end:"10:20"},
-{num:3,name:"История",room:"40",start:"10:40",end:"11:20"},
-{num:4,name:"Английский язык",room:"81/86",start:"11:40",end:"12:20"},
-{num:5,name:"Физкультура",room:"СЗ",start:"12:40",end:"13:20"},
-{num:6,name:"Математика",room:"71",start:"13:30",end:"14:10"}
-],
-2:[
-{num:1,name:"История",room:"40",start:"08:00",end:"08:40"},
-{num:2,name:"Мир вокруг меня",room:"83",start:"08:50",end:"09:30"},
-{num:3,name:"Английский язык",room:"81/86",start:"09:40",end:"10:20"},
-{num:4,name:"География",room:"88",start:"10:40",end:"11:20"},
-{num:5,name:"Русский язык",room:"38",start:"11:40",end:"12:20"},
-{num:6,name:"Математика",room:"43",start:"12:40",end:"13:20"},
-{num:7,name:"ИЗО",room:"68",start:"13:30",end:"14:10"}
-],
-3:[
-{num:1,name:"География",room:"88",start:"08:00",end:"08:40"},
-{num:2,name:"Биология",room:"47",start:"08:50",end:"09:30"},
-{num:3,name:"ОБЗР",room:"77",start:"09:40",end:"10:20"},
-{num:4,name:"Русский язык",room:"38",start:"10:40",end:"11:20"},
-{num:5,name:"Физика",room:"47",start:"11:40",end:"12:20"},
-{num:6,name:"Математика",room:"39",start:"12:40",end:"13:20"},
-{num:7,name:"Физкультура",room:"СЗ",start:"13:30",end:"14:10"}
-],
-4:[
-{num:1,name:"Физкультура",room:"СЗ",start:"08:00",end:"08:40"},
-{num:2,name:"История",room:"40",start:"08:50",end:"09:30"},
-{num:3,name:"Технология",room:"КТ",start:"09:40",end:"10:20"},
-{num:4,name:"Технология",room:"КТ",start:"10:40",end:"11:20"},
-{num:5,name:"Математика",room:"69",start:"11:40",end:"12:20"},
-{num:6,name:"Русский язык",room:"38",start:"12:40",end:"13:20"},
-{num:7,name:"Литература",room:"38",start:"13:30",end:"14:10"}
-],
-5:[
-{num:1,name:"Физика",room:"87",start:"08:00",end:"08:40"},
-{num:2,name:"Русский язык",room:"38",start:"08:50",end:"09:30"},
-{num:3,name:"Литература",room:"38",start:"09:40",end:"10:20"},
-{num:4,name:"Математика",room:"43",start:"10:40",end:"11:20"},
-{num:5,name:"Музыка",room:"52",start:"11:40",end:"12:20"},
-{num:6,name:"Математика",room:"85",start:"12:40",end:"13:20"}
-]
-};
-const dayNames={1:"Понедельник",2:"Вторник",3:"Среда",4:"Четверг",5:"Пятница"};
-function t2m(t){const[h,m]=t.split(':').map(Number);return h*60+m;}
-function updateWidget(){
-const now=new Date(),day=now.getDay(),cur=now.getHours()*60+now.getMinutes();
-const statusBox=document.getElementById('statusBox'),list=document.getElementById('scheduleList');
-list.innerHTML='';
-if(day===0||day===6){statusBox.textContent="Выходной день";statusBox.className="status break";return;}
-const today=timetable[day]||[];let current=null,next=null;
-today.forEach(lesson=>{
-const s=t2m(lesson.start),e=t2m(lesson.end);
-if(cur>=s&&cur<e)current=lesson;else if(cur<s&&!next)next=lesson;
-const li=document.createElement('li');
-li.className='lesson-item'+(current===lesson?' current':'');
-li.innerHTML=`<span>${lesson.num}. ${lesson.name} <span class="room">(${lesson.room})</span></span><span class="time">${lesson.start} - ${lesson.end}</span>`;
-list.appendChild(li);
-});
-if(current){const left=t2m(current.end)-cur;statusBox.innerHTML=`<b>${dayNames[day]}</b><br>Сейчас: ${current.name} (до конца ${left} мин)`;statusBox.className="status active";}
-else if(next){const left=t2m(next.start)-cur;statusBox.innerHTML=`<b>${dayNames[day]}</b><br>Перемена. Следующий: ${next.name} через ${left} мин`;statusBox.className="status break";}
-else{statusBox.innerHTML=`<b>${dayNames[day]}</b><br>Уроки закончились`;statusBox.className="status";}
-}
-updateWidget();
-setInterval(updateWidget,60000);
-</script>
-</body>
-</html>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+    width: 100%;
+        height: 100%;
+            overflow: hidden;
+                font-family: Arial, sans-serif;
+                    background: #1e1e2f;
+                        color: #fff;
+                        }
+                        body { padding: 12px; display: flex; flex-direction: column; }
+                        h2 { text-align: center; color: #4da6ff; font-size: 18px; margin-bottom: 10px; }
+                        .status {
+                            background: #2a2a40;
+                                padding: 10px;
+                                    border-radius: 10px;
+                                        margin-bottom: 12px;
+                                            text-align: center;
+                                                font-size: 14px;
+                                                    line-height: 1.5;
+                                                    }
+                                                    .status.active { border: 2px solid #4da6ff; }
+                                                    .status.break { border: 2px solid #ffcc00; }
+                                                    .lesson-list {
+                                                        list-style: none;
+                                                            flex: 1;
+                                                                overflow-y: auto;
+                                                                    padding-right: 4px;
+                                                                    }
+                                                                    .lesson-item {
+                                                                        display: flex;
+                                                                            justify-content: space-between;
+                                                                                align-items: center;
+                                                                                    padding: 8px 8px;
+                                                                                        border-bottom: 1px solid #333;
+                                                                                            font-size: 14px;
+                                                                                                line-height: 1.5;
+                                                                                                }
+                                                                                                .lesson-item.current {
+                                                                                                    background: #2e4a6b;
+                                                                                                        font-weight: bold;
+                                                                                                            border-radius: 6px;
+                                                                                                            }
+                                                                                                            .time { color: #aaa; font-size: 12px; white-space: nowrap; }
+                                                                                                            .room { color: #ffcc00; }
+                                                                                                            </style>
+                                                                                                            </head>
+                                                                                                            <body>
+                                                                                                            <h2>Расписание</h2>
+                                                                                                            <div id="statusBox" class="status">Загрузка...</div>
+                                                                                                            <ul id="scheduleList" class="lesson-list"></ul>
+                                                                                                            <script>
+                                                                                                            const timetable={
+                                                                                                            1:[{num:1,name:"Англ(1)/Инф(2)",room:"81/66",start:"08:50",end:"09:30"},{num:2,name:"Англ(2)/Инф(1)",room:"86/66",start:"09:40",end:"10:20"},{num:3,name:"История",room:"40",start:"10:40",end:"11:20"},{num:4,name:"Английский язык",room:"81/86",start:"11:40",end:"12:20"},{num:5,name:"Физкультура",room:"СЗ",start:"12:40",end:"13:20"},{num:6,name:"Математика",room:"71",start:"13:30",end:"14:10"}],
+                                                                                                            2:[{num:1,name:"История",room:"40",start:"08:00",end:"08:40"},{num:2,name:"Мир вокруг меня",room:"83",start:"08:50",end:"09:30"},{num:3,name:"Английский язык",room:"81/86",start:"09:40",end:"10:20"},{num:4,name:"География",room:"88",start:"10:40",end:"11:20"},{num:5,name:"Русский язык",room:"38",start:"11:40",end:"12:20"},{num:6,name:"Математика",room:"43",start:"12:40",end:"13:20"},{num:7,name:"ИЗО",room:"68",start:"13:30",end:"14:10"}],
+                                                                                                            3:[{num:1,name:"География",room:"88",start:"08:00",end:"08:40"},{num:2,name:"Биология",room:"47",start:"08:50",end:"09:30"},{num:3,name:"ОБЗР",room:"77",start:"09:40",end:"10:20"},{num:4,name:"Русский язык",room:"38",start:"10:40",end:"11:20"},{num:5,name:"Физика",room:"47",start:"11:40",end:"12:20"},{num:6,name:"Математика",room:"39",start:"12:40",end:"13:20"},{num:7,name:"Физкультура",room:"СЗ",start:"13:30",end:"14:10"}],
+                                                                                                            4:[{num:1,name:"Физкультура",room:"СЗ",start:"08:00",end:"08:40"},{num:2,name:"История",room:"40",start:"08:50",end:"09:30"},{num:3,name:"Технология",room:"КТ",start:"09:40",end:"10:20"},{num:4,name:"Технология",room:"КТ",start:"10:40",end:"11:20"},{num:5,name:"Математика",room:"69",start:"11:40",end:"12:20"},{num:6,name:"Русский язык",room:"38",start:"12:40",end:"13:20"},{num:7,name:"Литература",room:"38",start:"13:30",end:"14:10"}],
+                                                                                                            5:[{num:1,name:"Физика",room:"87",start:"08:00",end:"08:40"},{num:2,name:"Русский язык",room:"38",start:"08:50",end:"09:30"},{num:3,name:"Литература",room:"38",start:"09:40",end:"10:20"},{num:4,name:"Математика",room:"43",start:"10:40",end:"11:20"},{num:5,name:"Музыка",room:"52",start:"11:40",end:"12:20"},{num:6,name:"Математика",room:"85",start:"12:40",end:"13:20"}]
+                                                                                                            };
+                                                                                                            const dayNames={1:"Понедельник",2:"Вторник",3:"Среда",4:"Четверг",5:"Пятница"};
+                                                                                                            function t2m(t){const[h,m]=t.split(':').map(Number);return h*60+m;}
+                                                                                                            function updateWidget(){
+                                                                                                            const now=new Date(),day=now.getDay(),cur=now.getHours()*60+now.getMinutes();
+                                                                                                            const statusBox=document.getElementById('statusBox'),list=document.getElementById('scheduleList');
+                                                                                                            list.innerHTML='';
+                                                                                                            if(day===0||day===6){statusBox.textContent="Выходной день";statusBox.className="status break";return;}
+                                                                                                            const today=timetable[day]||[];let current=null,next=null;
+                                                                                                            today.forEach(lesson=>{
+                                                                                                            const s=t2m(lesson.start),e=t2m(lesson.end);
+                                                                                                            if(cur>=s&&cur<e)current=lesson;else if(cur<s&&!next)next=lesson;
+                                                                                                            const li=document.createElement('li');
+                                                                                                            li.className='lesson-item'+(current===lesson?' current':'');
+                                                                                                            li.innerHTML=`<span>${lesson.num}. ${lesson.name} <span class="room">(${lesson.room})</span></span><span class="time">${lesson.start}–${lesson.end}</span>`;
+                                                                                                            list.appendChild(li);
+                                                                                                            });
+                                                                                                            if(current){const left=t2m(current.end)-cur;statusBox.innerHTML=`<b>${dayNames[day]}</b><br>Сейчас: ${current.name} (до конца ${left} мин)`;statusBox.className="status active";}
+                                                                                                            else if(next){const left=t2m(next.start)-cur;statusBox.innerHTML=`<b>${dayNames[day]}</b><br>Перемена. Следующий: ${next.name} через ${left} мин`;statusBox.className="status break";}
+                                                                                                            else{statusBox.innerHTML=`<b>${dayNames[day]}</b><br>Уроки закончились`;statusBox.className="status";}
+                                                                                                            }
+                                                                                                            updateWidget();
+                                                                                                            setInterval(updateWidget,60000);
+                                                                                                            </script>
+                                                                                                            </body>
+                                                                                                            </html>
